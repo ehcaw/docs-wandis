@@ -1,0 +1,13 @@
+---
+title: "Client-only component"
+---
+
+<ClientOnly />
+
+END-OF-PAGE client-only
+
+export const ClientOnly = () => {
+  const [size, setSize] = useState(null);
+  useEffect(() => setSize(`${window.innerWidth > 0}`), []);
+  return <p>{size ? `LATE-CLIENT-ONLY ${size}` : 'server render'}</p>;
+};

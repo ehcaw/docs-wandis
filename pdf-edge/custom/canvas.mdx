@@ -1,0 +1,23 @@
+---
+title: "Canvas drawing"
+---
+
+The canvas should show a blue square and a red circle.
+
+<Drawing />
+
+END-OF-PAGE canvas
+
+export const Drawing = () => {
+  const ref = useRef(null);
+  useEffect(() => {
+    const ctx = ref.current.getContext('2d');
+    ctx.fillStyle = '#2563eb';
+    ctx.fillRect(20, 20, 120, 120);
+    ctx.fillStyle = '#dc2626';
+    ctx.beginPath();
+    ctx.arc(260, 80, 60, 0, Math.PI * 2);
+    ctx.fill();
+  }, []);
+  return <canvas ref={ref} width={400} height={160} />;
+};

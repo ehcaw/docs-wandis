@@ -1,0 +1,9 @@
+---
+title: "PDF export edge cases"
+---
+
+Each page stresses one thing that can break a PDF export. Every page finishes with a line that starts with `END-OF-PAGE`. If that line is missing from the PDF, the export was cut off.
+
+Some pages also contain `HIDDEN-` or `LATE-` markers inside content that is collapsed or rendered late.
+
+END-OF-PAGE index

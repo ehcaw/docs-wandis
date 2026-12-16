@@ -1,0 +1,22 @@
+---
+title: "Custom web font"
+---
+
+The next line should use a handwriting font, not monospace.
+
+<WebFont />
+
+This line uses the site font.
+
+END-OF-PAGE web-font
+
+export const WebFont = () => {
+  useEffect(() => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Pacifico';
+    document.head.appendChild(link);
+    return () => link.remove();
+  }, []);
+  return <p style={{ fontFamily: 'Pacifico, monospace' }}>Text in a font loaded from Google Fonts.</p>;
+};

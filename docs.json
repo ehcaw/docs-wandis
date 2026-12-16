@@ -1081,6 +1081,144 @@
             "openapi": "api-reference/sample-openapi.json"
           }
         ]
+      },
+      {
+        "tab": "PDF edge cases",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "pdf-edge/index"
+            ]
+          },
+          {
+            "group": "Loading and timing",
+            "pages": [
+              "pdf-edge/loading/lazy-images",
+              "pdf-edge/loading/broken-images",
+              "pdf-edge/loading/hanging-iframe",
+              "pdf-edge/loading/many-iframes",
+              "pdf-edge/loading/many-mermaid",
+              "pdf-edge/loading/late-content",
+              "pdf-edge/loading/busy-network"
+            ]
+          },
+          {
+            "group": "Size",
+            "pages": [
+              "pdf-edge/size/hundred-sheets",
+              "pdf-edge/size/huge-table",
+              "pdf-edge/size/huge-code",
+              "pdf-edge/size/large-image",
+              "pdf-edge/size/many-headings"
+            ]
+          },
+          {
+            "group": "Page breaks",
+            "pages": [
+              "pdf-edge/breaks/table",
+              "pdf-edge/breaks/code",
+              "pdf-edge/breaks/callouts",
+              "pdf-edge/breaks/tall-image",
+              "pdf-edge/breaks/wide-image",
+              "pdf-edge/breaks/tall-mermaid",
+              "pdf-edge/breaks/wide-table",
+              "pdf-edge/breaks/card-grid"
+            ]
+          },
+          {
+            "group": "Hidden content",
+            "pages": [
+              "pdf-edge/hidden/nested-tabs",
+              "pdf-edge/hidden/nested-accordions",
+              "pdf-edge/hidden/expandables",
+              "pdf-edge/hidden/code-groups",
+              "pdf-edge/hidden/scroll-reveal",
+              "pdf-edge/hidden/details-tooltips"
+            ]
+          },
+          {
+            "group": "Custom code",
+            "pages": [
+              "pdf-edge/custom/client-only",
+              "pdf-edge/custom/canvas",
+              "pdf-edge/custom/throws-async",
+              "pdf-edge/custom/throws-render",
+              "pdf-edge/custom/fixed-sticky",
+              "pdf-edge/custom/viewport-height",
+              "pdf-edge/custom/forced-dark",
+              "pdf-edge/custom/print-css",
+              "pdf-edge/custom/page-css",
+              "pdf-edge/custom/web-font",
+              "pdf-edge/custom/css-effects"
+            ]
+          },
+          {
+            "group": "Text",
+            "pages": [
+              "pdf-edge/text/rtl",
+              "pdf-edge/text/cjk",
+              "pdf-edge/text/other-scripts",
+              "pdf-edge/text/emoji",
+              "pdf-edge/text/long-strings",
+              "pdf-edge/text/special-characters",
+              "pdf-edge/text/math",
+              "pdf-edge/text/lists"
+            ]
+          },
+          {
+            "group": "Paths and links",
+            "pages": [
+              "pdf-edge/links/anchors",
+              "pdf-edge/links/path with spaces",
+              "pdf-edge/links/ünïcödé-日本語",
+              "pdf-edge/links/plus+and&ampersand",
+              "pdf-edge/links/version-1.2.3",
+              "pdf-edge/links/UPPER-Case",
+              "pdf-edge/links/missing-page"
+            ]
+          },
+          {
+            "group": "Structure",
+            "pages": [
+              "pdf-edge/structure/empty",
+              "pdf-edge/structure/mode-wide",
+              "pdf-edge/structure/mode-custom",
+              "pdf-edge/structure/mode-center",
+              "pdf-edge/structure/changelog",
+              "pdf-edge/structure/steps",
+              {
+                "group": "Level 1",
+                "pages": [
+                  {
+                    "group": "Level 2",
+                    "pages": [
+                      {
+                        "group": "Level 3",
+                        "pages": [
+                          {
+                            "group": "Level 4",
+                            "pages": [
+                              "pdf-edge/structure/deep/level-1/level-2/level-3/level-4/page"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "group": "API",
+            "pages": [
+              "pdf-edge/api/deep-schema",
+              "pdf-edge/api/unions",
+              "pdf-edge/api/many-parameters"
+            ]
+          }
+        ]
       }
     ],
     "global": {

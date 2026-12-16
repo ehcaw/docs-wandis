@@ -1,0 +1,1494 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PDF edge case API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.example.com"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/deep": {
+      "post": {
+        "summary": "Deeply nested schema",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Object at depth 1",
+                "required": [
+                  "field_1"
+                ],
+                "properties": {
+                  "field_1": {
+                    "type": "string",
+                    "description": "Depth 1 field 1"
+                  },
+                  "field_2": {
+                    "type": "string",
+                    "description": "Depth 1 field 2"
+                  },
+                  "field_3": {
+                    "type": "string",
+                    "description": "Depth 1 field 3"
+                  },
+                  "field_4": {
+                    "type": "string",
+                    "description": "Depth 1 field 4"
+                  },
+                  "child": {
+                    "type": "object",
+                    "description": "Object at depth 2",
+                    "required": [
+                      "field_1"
+                    ],
+                    "properties": {
+                      "field_1": {
+                        "type": "string",
+                        "description": "Depth 2 field 1"
+                      },
+                      "field_2": {
+                        "type": "string",
+                        "description": "Depth 2 field 2"
+                      },
+                      "field_3": {
+                        "type": "string",
+                        "description": "Depth 2 field 3"
+                      },
+                      "field_4": {
+                        "type": "string",
+                        "description": "Depth 2 field 4"
+                      },
+                      "child": {
+                        "type": "object",
+                        "description": "Object at depth 3",
+                        "required": [
+                          "field_1"
+                        ],
+                        "properties": {
+                          "field_1": {
+                            "type": "string",
+                            "description": "Depth 3 field 1"
+                          },
+                          "field_2": {
+                            "type": "string",
+                            "description": "Depth 3 field 2"
+                          },
+                          "field_3": {
+                            "type": "string",
+                            "description": "Depth 3 field 3"
+                          },
+                          "field_4": {
+                            "type": "string",
+                            "description": "Depth 3 field 4"
+                          },
+                          "child": {
+                            "type": "object",
+                            "description": "Object at depth 4",
+                            "required": [
+                              "field_1"
+                            ],
+                            "properties": {
+                              "field_1": {
+                                "type": "string",
+                                "description": "Depth 4 field 1"
+                              },
+                              "field_2": {
+                                "type": "string",
+                                "description": "Depth 4 field 2"
+                              },
+                              "field_3": {
+                                "type": "string",
+                                "description": "Depth 4 field 3"
+                              },
+                              "field_4": {
+                                "type": "string",
+                                "description": "Depth 4 field 4"
+                              },
+                              "child": {
+                                "type": "object",
+                                "description": "Object at depth 5",
+                                "required": [
+                                  "field_1"
+                                ],
+                                "properties": {
+                                  "field_1": {
+                                    "type": "string",
+                                    "description": "Depth 5 field 1"
+                                  },
+                                  "field_2": {
+                                    "type": "string",
+                                    "description": "Depth 5 field 2"
+                                  },
+                                  "field_3": {
+                                    "type": "string",
+                                    "description": "Depth 5 field 3"
+                                  },
+                                  "field_4": {
+                                    "type": "string",
+                                    "description": "Depth 5 field 4"
+                                  },
+                                  "child": {
+                                    "type": "object",
+                                    "description": "Object at depth 6",
+                                    "required": [
+                                      "field_1"
+                                    ],
+                                    "properties": {
+                                      "field_1": {
+                                        "type": "string",
+                                        "description": "Depth 6 field 1"
+                                      },
+                                      "field_2": {
+                                        "type": "string",
+                                        "description": "Depth 6 field 2"
+                                      },
+                                      "field_3": {
+                                        "type": "string",
+                                        "description": "Depth 6 field 3"
+                                      },
+                                      "field_4": {
+                                        "type": "string",
+                                        "description": "Depth 6 field 4"
+                                      }
+                                    }
+                                  },
+                                  "items": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "description": "HIDDEN-SCHEMA-5"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "items": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "description": "HIDDEN-SCHEMA-4"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "description": "HIDDEN-SCHEMA-3"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "description": "HIDDEN-SCHEMA-2"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "HIDDEN-SCHEMA-1"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Object at depth 1",
+                  "required": [
+                    "field_1"
+                  ],
+                  "properties": {
+                    "field_1": {
+                      "type": "string",
+                      "description": "Depth 1 field 1"
+                    },
+                    "field_2": {
+                      "type": "string",
+                      "description": "Depth 1 field 2"
+                    },
+                    "field_3": {
+                      "type": "string",
+                      "description": "Depth 1 field 3"
+                    },
+                    "field_4": {
+                      "type": "string",
+                      "description": "Depth 1 field 4"
+                    },
+                    "child": {
+                      "type": "object",
+                      "description": "Object at depth 2",
+                      "required": [
+                        "field_1"
+                      ],
+                      "properties": {
+                        "field_1": {
+                          "type": "string",
+                          "description": "Depth 2 field 1"
+                        },
+                        "field_2": {
+                          "type": "string",
+                          "description": "Depth 2 field 2"
+                        },
+                        "field_3": {
+                          "type": "string",
+                          "description": "Depth 2 field 3"
+                        },
+                        "field_4": {
+                          "type": "string",
+                          "description": "Depth 2 field 4"
+                        },
+                        "child": {
+                          "type": "object",
+                          "description": "Object at depth 3",
+                          "required": [
+                            "field_1"
+                          ],
+                          "properties": {
+                            "field_1": {
+                              "type": "string",
+                              "description": "Depth 3 field 1"
+                            },
+                            "field_2": {
+                              "type": "string",
+                              "description": "Depth 3 field 2"
+                            },
+                            "field_3": {
+                              "type": "string",
+                              "description": "Depth 3 field 3"
+                            },
+                            "field_4": {
+                              "type": "string",
+                              "description": "Depth 3 field 4"
+                            },
+                            "child": {
+                              "type": "object",
+                              "description": "Object at depth 4",
+                              "required": [
+                                "field_1"
+                              ],
+                              "properties": {
+                                "field_1": {
+                                  "type": "string",
+                                  "description": "Depth 4 field 1"
+                                },
+                                "field_2": {
+                                  "type": "string",
+                                  "description": "Depth 4 field 2"
+                                },
+                                "field_3": {
+                                  "type": "string",
+                                  "description": "Depth 4 field 3"
+                                },
+                                "field_4": {
+                                  "type": "string",
+                                  "description": "Depth 4 field 4"
+                                },
+                                "child": {
+                                  "type": "object",
+                                  "description": "Object at depth 5",
+                                  "required": [
+                                    "field_1"
+                                  ],
+                                  "properties": {
+                                    "field_1": {
+                                      "type": "string",
+                                      "description": "Depth 5 field 1"
+                                    },
+                                    "field_2": {
+                                      "type": "string",
+                                      "description": "Depth 5 field 2"
+                                    },
+                                    "field_3": {
+                                      "type": "string",
+                                      "description": "Depth 5 field 3"
+                                    },
+                                    "field_4": {
+                                      "type": "string",
+                                      "description": "Depth 5 field 4"
+                                    },
+                                    "child": {
+                                      "type": "object",
+                                      "description": "Object at depth 6",
+                                      "required": [
+                                        "field_1"
+                                      ],
+                                      "properties": {
+                                        "field_1": {
+                                          "type": "string",
+                                          "description": "Depth 6 field 1"
+                                        },
+                                        "field_2": {
+                                          "type": "string",
+                                          "description": "Depth 6 field 2"
+                                        },
+                                        "field_3": {
+                                          "type": "string",
+                                          "description": "Depth 6 field 3"
+                                        },
+                                        "field_4": {
+                                          "type": "string",
+                                          "description": "Depth 6 field 4"
+                                        }
+                                      }
+                                    },
+                                    "items": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "string",
+                                            "description": "HIDDEN-SCHEMA-5"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "items": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "description": "HIDDEN-SCHEMA-4"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "description": "HIDDEN-SCHEMA-3"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "description": "HIDDEN-SCHEMA-2"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "HIDDEN-SCHEMA-1"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/unions": {
+      "post": {
+        "summary": "Union types",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "title": "Variant 1",
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "variant_1"
+                        ]
+                      },
+                      "value_1": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  {
+                    "title": "Variant 2",
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "variant_2"
+                        ]
+                      },
+                      "value_2": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  {
+                    "title": "Variant 3",
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "variant_3"
+                        ]
+                      },
+                      "value_3": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  {
+                    "title": "Variant 4",
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "variant_4"
+                        ]
+                      },
+                      "value_4": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  {
+                    "title": "Variant 5",
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "variant_5"
+                        ]
+                      },
+                      "value_5": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "title": "Variant 1",
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "variant_1"
+                          ]
+                        },
+                        "value_1": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    {
+                      "title": "Variant 2",
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "variant_2"
+                          ]
+                        },
+                        "value_2": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    {
+                      "title": "Variant 3",
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "variant_3"
+                          ]
+                        },
+                        "value_3": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    {
+                      "title": "Variant 4",
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "variant_4"
+                          ]
+                        },
+                        "value_4": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    {
+                      "title": "Variant 5",
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "variant_5"
+                          ]
+                        },
+                        "value_5": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/many/{id}": {
+      "get": {
+        "summary": "Many parameters",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter_1",
+            "in": "query",
+            "description": "Filter 1. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_2",
+            "in": "query",
+            "description": "Filter 2. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_3",
+            "in": "query",
+            "description": "Filter 3. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_4",
+            "in": "query",
+            "description": "Filter 4. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_5",
+            "in": "query",
+            "description": "Filter 5. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_6",
+            "in": "query",
+            "description": "Filter 6. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_7",
+            "in": "query",
+            "description": "Filter 7. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_8",
+            "in": "query",
+            "description": "Filter 8. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_9",
+            "in": "query",
+            "description": "Filter 9. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_10",
+            "in": "query",
+            "description": "Filter 10. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_11",
+            "in": "query",
+            "description": "Filter 11. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_12",
+            "in": "query",
+            "description": "Filter 12. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_13",
+            "in": "query",
+            "description": "Filter 13. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_14",
+            "in": "query",
+            "description": "Filter 14. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_15",
+            "in": "query",
+            "description": "Filter 15. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_16",
+            "in": "query",
+            "description": "Filter 16. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_17",
+            "in": "query",
+            "description": "Filter 17. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_18",
+            "in": "query",
+            "description": "Filter 18. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_19",
+            "in": "query",
+            "description": "Filter 19. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_20",
+            "in": "query",
+            "description": "Filter 20. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_21",
+            "in": "query",
+            "description": "Filter 21. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_22",
+            "in": "query",
+            "description": "Filter 22. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_23",
+            "in": "query",
+            "description": "Filter 23. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_24",
+            "in": "query",
+            "description": "Filter 24. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_25",
+            "in": "query",
+            "description": "Filter 25. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_26",
+            "in": "query",
+            "description": "Filter 26. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_27",
+            "in": "query",
+            "description": "Filter 27. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_28",
+            "in": "query",
+            "description": "Filter 28. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_29",
+            "in": "query",
+            "description": "Filter 29. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_30",
+            "in": "query",
+            "description": "Filter 30. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_31",
+            "in": "query",
+            "description": "Filter 31. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_32",
+            "in": "query",
+            "description": "Filter 32. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_33",
+            "in": "query",
+            "description": "Filter 33. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_34",
+            "in": "query",
+            "description": "Filter 34. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_35",
+            "in": "query",
+            "description": "Filter 35. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_36",
+            "in": "query",
+            "description": "Filter 36. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_37",
+            "in": "query",
+            "description": "Filter 37. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_38",
+            "in": "query",
+            "description": "Filter 38. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_39",
+            "in": "query",
+            "description": "Filter 39. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          },
+          {
+            "name": "filter_40",
+            "in": "query",
+            "description": "Filter 40. This paragraph is long enough to wrap onto several lines at the printable width, so any clipped, repeated or dropped line at a sheet boundary shows up when the two exports are compared side by side.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "option_1",
+                "option_2",
+                "option_3",
+                "option_4",
+                "option_5",
+                "option_6",
+                "option_7",
+                "option_8",
+                "option_9",
+                "option_10"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

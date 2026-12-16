@@ -1,0 +1,20 @@
+---
+title: "Late content"
+---
+
+Content that appears 1, 4 and 20 seconds after the page loads. The markers that reach the PDF show how long the renderer waits. A `waiting` line means the page was printed before that content appeared.
+
+<LateText ms={1000} label="LATE-1S" />
+<LateText ms={4000} label="LATE-4S" />
+<LateText ms={20000} label="LATE-20S" />
+
+END-OF-PAGE late-content
+
+export const LateText = ({ ms, label }) => {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setReady(true), ms);
+    return () => clearTimeout(timer);
+  }, [ms]);
+  return <p>{ready ? label : `waiting ${ms}ms`}</p>;
+};
