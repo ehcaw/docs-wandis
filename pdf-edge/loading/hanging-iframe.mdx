@@ -1,0 +1,11 @@
+---
+title: "Iframe that never loads"
+---
+
+The iframe below points at a port that never answers, so the page `load` event may be delayed until the connection times out.
+
+<iframe src="https://example.com:81/" title="hanging iframe" width="100%" height="200"></iframe>
+
+The text after the iframe must still be exported.
+
+END-OF-PAGE hanging-iframe

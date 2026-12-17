@@ -1,0 +1,16 @@
+---
+title: "Component that throws while rendering"
+---
+
+This component throws on its second render, in the browser. Check whether the rest of the page survives.
+
+<ThrowsOnRender />
+
+END-OF-PAGE throws-render
+
+export const ThrowsOnRender = () => {
+  const [broken, setBroken] = useState(false);
+  useEffect(() => setBroken(true), []);
+  if (broken) throw new Error('Intentional render fixture error');
+  return <p>Component body before the render error.</p>;
+};

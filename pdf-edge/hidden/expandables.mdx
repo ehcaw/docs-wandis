@@ -1,0 +1,20 @@
+---
+title: "Nested expandables"
+---
+
+<ResponseField name="user" type="object" required>
+  <Expandable title="user properties">
+    <ResponseField name="id" type="string">
+      HIDDEN-EXPANDABLE-1
+    </ResponseField>
+    <ResponseField name="address" type="object">
+      <Expandable title="address properties">
+        <ResponseField name="city" type="string">
+          HIDDEN-EXPANDABLE-2
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+END-OF-PAGE expandables

@@ -1,0 +1,20 @@
+---
+title: "Network that never goes idle"
+---
+
+This page requests an image every 300 ms, so the network never goes idle. The export should still finish.
+
+<Poller />
+
+END-OF-PAGE busy-network
+
+export const Poller = () => {
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const img = new Image();
+      img.src = `/images/pdf-edge/lazy-01.png?poll=${Date.now()}`;
+    }, 300);
+    return () => clearInterval(timer);
+  }, []);
+  return <p>Polling in the background.</p>;
+};

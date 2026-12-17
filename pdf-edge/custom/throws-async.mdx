@@ -1,0 +1,19 @@
+---
+title: "Component with an async error"
+---
+
+This component throws outside React rendering. The rest of the page should be unaffected.
+
+<ThrowsLater />
+
+END-OF-PAGE throws-async
+
+export const ThrowsLater = () => {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      throw new Error('Intentional async fixture error');
+    }, 100);
+    return () => clearTimeout(timer);
+  }, []);
+  return <p>Component body before the async error.</p>;
+};
