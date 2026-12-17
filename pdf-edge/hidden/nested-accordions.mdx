@@ -1,0 +1,30 @@
+---
+title: "Nested accordions"
+---
+
+<AccordionGroup>
+  <Accordion title="Closed by default">
+    HIDDEN-ACCORDION-1
+
+    <Accordion title="Nested and closed">
+      HIDDEN-ACCORDION-NESTED
+
+      | Key | Value |
+      | --- | --- |
+      | table | in a nested accordion |
+    </Accordion>
+  </Accordion>
+  <Accordion title="Open by default" defaultOpen>
+    HIDDEN-ACCORDION-OPEN
+  </Accordion>
+  <Accordion title="Diagram inside">
+    HIDDEN-ACCORDION-DIAGRAM
+
+    ```mermaid
+    flowchart LR
+      A[Hidden] --> B[Diagram]
+    ```
+  </Accordion>
+</AccordionGroup>
+
+END-OF-PAGE nested-accordions

@@ -1,0 +1,19 @@
+---
+title: "Print styles"
+---
+
+<style>{`
+  @media print {
+    .pdf-edge-screen-only { display: none; }
+    .pdf-edge-break { break-before: page; }
+  }
+  @media screen {
+    .pdf-edge-print-only { display: none; }
+  }
+`}</style>
+
+<p className="pdf-edge-screen-only">SCREEN-ONLY should not be in the PDF.</p>
+<p className="pdf-edge-print-only">PRINT-ONLY should be in the PDF.</p>
+<p className="pdf-edge-break">FORCED-BREAK should start a new sheet.</p>
+
+END-OF-PAGE print-css

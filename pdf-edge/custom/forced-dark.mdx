@@ -1,0 +1,31 @@
+---
+title: "Forced dark mode"
+---
+
+This page switches itself to dark mode. Text must stay readable in the PDF.
+
+<ForceDark />
+
+<Note>A callout in dark mode.</Note>
+
+```js
+const dark = true;
+```
+
+| Key | Value |
+| --- | --- |
+| mode | dark |
+
+END-OF-PAGE forced-dark
+
+export const ForceDark = () => {
+  useEffect(() => {
+    const root = document.documentElement;
+    const wasDark = root.classList.contains('dark');
+    root.classList.add('dark');
+    return () => {
+      if (!wasDark) root.classList.remove('dark');
+    };
+  }, []);
+  return <p>Dark mode is on.</p>;
+};

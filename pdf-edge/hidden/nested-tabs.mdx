@@ -1,0 +1,32 @@
+---
+title: "Nested tabs"
+---
+
+<Tabs>
+  <Tab title="Outer one">
+    HIDDEN-OUTER-1
+
+    <Tabs>
+      <Tab title="Inner one">
+        HIDDEN-INNER-1
+      </Tab>
+      <Tab title="Inner two">
+        HIDDEN-INNER-2
+      </Tab>
+    </Tabs>
+  </Tab>
+  <Tab title="Outer two">
+    HIDDEN-OUTER-2
+
+    ```bash
+    echo "code in a hidden tab"
+    ```
+  </Tab>
+  <Tab title="Outer three">
+    ![Image in a hidden tab](/images/pdf-edge/lazy-02.png)
+
+    HIDDEN-OUTER-3
+  </Tab>
+</Tabs>
+
+END-OF-PAGE nested-tabs
